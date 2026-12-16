@@ -1,6 +1,6 @@
 cask "yumuzip@nightly" do
-  version "0.1.5"
-  sha256 "eb92f73d0f56a1b244d194053b59e0cc347fe594ca0b88012735eddc0c39b78c"
+  version "0.1.6"
+  sha256 "d03bcffd41661ac2d0886f59fc1f55b840e0577c331e027cb300993133f2544d"
 
   url "https://github.com/jorj-pineda/YumuZip/releases/download/v#{version}/YumuZip-#{version}-macos-universal.dmg"
   name "YumuZip Nightly"
