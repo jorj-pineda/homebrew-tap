@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   bump:
+    if: github.ref_type == 'branch'
     runs-on: macos-latest
     steps:
       - name: Set up Homebrew with this tap
@@ -37,4 +38,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "chore: bump YumuZip to $stable, Nightly to $nightly" -- Casks
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${GITHUB_REF_NAME}"
