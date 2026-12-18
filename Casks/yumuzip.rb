@@ -12,6 +12,8 @@ cask "yumuzip" do
     strategy :github_latest
   end
 
+  # YumuZip updates itself from Settings > Updates.
+  auto_updates true
   conflicts_with cask: "yumuzip@nightly"
   depends_on macos: :monterey
 
