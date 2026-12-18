@@ -1,0 +1,40 @@
+name: Bump casks
+
+# Keeps both casks on the newest published YumuZip release, so nobody has to
+# run bump.sh by hand after a release.
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: macos-latest
+    steps:
+      - name: Set up Homebrew with this tap
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # main
+      - name: Bump casks that are behind
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOMEBREW_NO_INSTALL_FROM_API: 1
+        run: |
+          cd "$(brew --repository jorj-pineda/tap)"
+          brew trust jorj-pineda/tap || true
+          ./auto-bump.sh
+          if git diff --quiet -- Casks; then
+            echo "Casks are up to date."
+            exit 0
+          fi
+          stable=$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/yumuzip.rb)
+          nightly=$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/yumuzip@nightly.rb)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: bump YumuZip to $stable, Nightly to $nightly" -- Casks
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"

@@ -19,10 +19,20 @@ brew install --cask jorj-pineda/tap/yumuzip@nightly
 
 YumuZip is a light, native client for YouTube Music: https://yumuzip.app/
 
+YumuZip updates itself from Settings > Updates, so the casks say
+`auto_updates true` and `brew upgrade` leaves it alone unless you pass
+`--greedy`.
+
 ## Bumping a cask after a release
 
-Run this after the GitHub release is published, with `gh` signed in, from
-Homebrew's own checkout of the tap so the audit sees the edited file:
+The [Bump casks](.github/workflows/bump.yml) workflow does this every six
+hours (or on demand from the Actions tab): `auto-bump.sh` points `yumuzip`
+at the latest stable release and `yumuzip@nightly` at the highest version
+published, as the app's own channels do, and commits the change.
+
+To do it by hand, run this after the GitHub release is published, with `gh`
+signed in, from Homebrew's own checkout of the tap so the audit sees the
+edited file:
 
 ```sh
 cd "$(brew --repository jorj-pineda/tap)"

@@ -7,19 +7,22 @@ cask "yumuzip@nightly" do
   desc "Light, native client for YouTube Music (nightly builds)"
   homepage "https://yumuzip.app/"
 
-  # Nightlies are published GitHub prereleases.
+  # Like the app's Nightly channel: the highest version published, whether
+  # a prerelease or a stable release.
   livecheck do
     url :url
     regex(/^v?(\d+(?:\.\d+)+)$/i)
     strategy :github_releases do |json, regex|
       json.filter_map do |release|
-        next if release["draft"] || !release["prerelease"]
+        next if release["draft"]
 
         release["tag_name"]&.[](regex, 1)
       end
     end
   end
 
+  # YumuZip updates itself from Settings > Updates.
+  auto_updates true
   conflicts_with cask: "yumuzip"
   depends_on macos: :monterey
 
