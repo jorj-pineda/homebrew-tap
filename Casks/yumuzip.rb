@@ -1,6 +1,6 @@
 cask "yumuzip" do
-  version "0.1.1"
-  sha256 "c6d5f9a25ad50d884f67e86fbc4f3dd190bc902849e0545f18ac177f8a717135"
+  version "0.2.0"
+  sha256 "3c3338d2aa9aa0f2819826745cb1adc8c8867d19762f9d42c4eb8bb385e547b2"
 
   url "https://github.com/jorj-pineda/YumuZip/releases/download/v#{version}/YumuZip-#{version}-macos-universal.dmg"
   name "YumuZip"
